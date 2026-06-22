@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>ومضة ✦</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Reem+Kufi:wght@500;600;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#03040E;--surface:rgba(18,26,58,.55);--surface-2:rgba(27,37,80,.6);--glass:rgba(14,22,50,.5);
+    --lapis:#3A6BFF;--lapis-soft:#6E93FF;--gold:#FFD66B;--gold-deep:#E6A52A;--cyan:#39E8FF;--clay:#FF6B4A;
+    --ink:#EAF2FF;--muted:#7E8BB8;--line:rgba(110,147,255,.16);--cline:rgba(57,232,255,.3);--gline:rgba(255,214,107,.28);
+    --grad-lapis:linear-gradient(135deg,#3A6BFF,#6E93FF);--grad-gold:linear-gradient(135deg,#FFE08A,#E6A52A);--grad-clay:linear-gradient(135deg,#FF8A5A,#D2402A);
+    --oct:polygon(9px 0,calc(100% - 9px) 0,100% 9px,100% calc(100% - 9px),calc(100% - 9px) 100%,9px 100%,0 calc(100% - 9px),0 9px);
+    --oct-s:polygon(6px 0,calc(100% - 6px) 0,100% 6px,100% calc(100% - 6px),calc(100% - 6px) 100%,6px 100%,0 calc(100% - 6px),0 6px);
+    --glow-gold:drop-shadow(0 0 6px rgba(255,214,107,.55));--glow-cyan:drop-shadow(0 0 6px rgba(57,232,255,.5));
+  }
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{font-family:'Tajawal',sans-serif;background:#01020A;color:var(--ink);display:flex;align-items:center;justify-content:center;min-height:100vh;overflow:hidden}
+  input,textarea{font-family:'Tajawal'}
+  .phone{position:relative;width:400px;height:860px;max-height:100vh;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#0B1640,#04060F 60%),var(--bg);box-shadow:0 40px 130px rgba(0,0,0,.8),inset 0 0 120px rgba(58,107,255,.06)}
+  @media(min-width:440px){.phone{border-radius:36px;border:10px solid #02030C}}
+  @media(max-width:440px){body{align-items:stretch}.phone{width:100vw;height:100vh}}
+  .fx-grid{position:absolute;inset:0;z-index:0;pointer-events:none;background-image:linear-gradient(rgba(57,232,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(57,232,255,.06) 1px,transparent 1px);background-size:40px 40px;animation:gd 22s linear infinite;-webkit-mask-image:radial-gradient(ellipse at 50% 35%,#000,transparent 92%);mask-image:radial-gradient(ellipse at 50% 35%,#000,transparent 92%)}
+  @keyframes gd{to{background-position:0 -40px,-40px 0}}
+  .fx-orbs{position:absolute;inset:0;z-index:0;pointer-events:none;background:radial-gradient(circle at 18% 12%,rgba(58,107,255,.22),transparent 38%),radial-gradient(circle at 88% 82%,rgba(255,214,107,.13),transparent 40%);animation:op 13s ease-in-out infinite}
+  @keyframes op{0%,100%{opacity:.65}50%{opacity:1}}
+
+  .screen{position:absolute;inset:0;display:none;flex-direction:column}
+  .screen.active{display:flex}
+  .pg{flex:1;overflow-y:auto;padding-bottom:74px;position:relative;z-index:1}
+  .pg::-webkit-scrollbar,.feed::-webkit-scrollbar{display:none}
+  .pghead{padding:54px 18px 8px}
+  .pghead h2{font-family:'Reem Kufi';font-weight:700;font-size:24px;display:flex;align-items:center;gap:8px;text-shadow:0 0 18px rgba(57,232,255,.3)}
+  .pghead .sub{color:var(--muted);font-size:13px;margin-top:3px}
+
+  /* feed */
+  .feed{flex:1;overflow-y:scroll;scroll-snap-type:y mandatory;scrollbar-width:none}
+  .clip{position:relative;height:100%;scroll-snap-align:start;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+  .clip video,.clip img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;background:#0A1230}
+  .clip .mediafallback{position:absolute;inset:0;z-index:0;background-size:200% 200%;animation:flow 16s ease infinite}
+  .f1{background-image:linear-gradient(135deg,#0A1A55,#3A6BFF,#04060F)}.f2{background-image:linear-gradient(135deg,#04222A,#0FB4D4,#03101A)}.f3{background-image:linear-gradient(135deg,#2A0E45,#FF6B4A,#0A0420)}
+  @keyframes flow{0%{background-position:0 50%}50%{background-position:100% 50%}100%{background-position:0 50%}}
+  .clip .shade{position:absolute;inset:0;z-index:1;background:linear-gradient(to top,rgba(3,4,14,.85),transparent 48%)}
+  .info{position:relative;z-index:5;padding:0 86px 24px 16px}
+  .uname{font-family:'Reem Kufi';font-weight:600;font-size:17px;margin-bottom:7px;display:flex;align-items:center;gap:6px;text-shadow:0 0 14px rgba(57,232,255,.3)}
+  .verif{color:var(--cyan);filter:var(--glow-cyan)}
+  .cap{font-size:14px;line-height:1.55;color:#e4ecff}
+  .views{position:relative;z-index:5;margin:0 16px 12px;font-size:12px;color:var(--muted)}
+  .rail{position:absolute;z-index:6;left:12px;bottom:24px;width:58px;background:var(--glass);backdrop-filter:blur(14px);clip-path:var(--oct);overflow:hidden;filter:drop-shadow(0 0 10px rgba(57,232,255,.18))}
+  .avwrap{display:flex;justify-content:center;padding:12px 0 14px}
+  .ava-frame{width:46px;height:46px;background:var(--grad-gold);clip-path:var(--oct-s);padding:2px;filter:var(--glow-gold)}
+  .ava-frame .in{width:100%;height:100%;background:var(--grad-lapis);clip-path:var(--oct-s);display:grid;place-items:center;font-family:'Reem Kufi';font-weight:700;font-size:18px;overflow:hidden}
+  .ava-frame .in img{width:100%;height:100%;object-fit:cover}
+  .act{display:flex;flex-direction:column;align-items:center;gap:3px;padding:11px 0;cursor:pointer;position:relative}
+  .act+.act::before,.avwrap+.act::before{content:"";position:absolute;top:0;left:10px;right:10px;height:1px;background:linear-gradient(90deg,transparent,var(--cline),transparent)}
+  .act .ic{font-size:23px}.act:active .ic{transform:scale(.85)}
+  .act .n{font-size:11px;font-weight:700;color:#cfd8ff}
+  .act .n.g{color:var(--gold);font-family:'Reem Kufi'}
+
+  .nav{position:absolute;bottom:0;left:0;right:0;z-index:40;height:64px;background:rgba(5,8,22,.7);backdrop-filter:blur(20px);border-top:1px solid var(--cline);display:flex;align-items:center;justify-content:space-around;padding-bottom:4px}
+  .nav .item{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:10px;color:var(--muted);cursor:pointer;flex:1;font-weight:700}
+  .nav .item .i{font-size:21px}
+  .nav .item.on{color:var(--cyan)}
+  .nav .item.on .i{filter:drop-shadow(0 0 10px rgba(57,232,255,.8))}
+  .nav .create{width:50px;height:34px;background:var(--grad-gold);clip-path:var(--oct-s);display:grid;place-items:center;font-size:22px;color:#2A1B07;filter:drop-shadow(0 0 14px rgba(255,214,107,.7))}
+
+  /* empty / loading */
+  .center{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:40px;z-index:2}
+  .center .e{font-size:50px}
+  .center h3{font-family:'Reem Kufi';font-size:20px}
+  .center p{color:var(--muted);font-size:14px;line-height:1.7;max-width:280px}
+  .spin{width:38px;height:38px;border:3px solid var(--line);border-top-color:var(--cyan);border-radius:50%;animation:rot 1s linear infinite}
+  @keyframes rot{to{transform:rotate(360deg)}}
+
+  /* create */
+  .createwrap{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:40px;gap:18px;position:relative;z-index:1}
+  .createwrap .big{width:96px;height:96px;background:var(--grad-gold);clip-path:var(--oct);display:grid;place-items:center;font-size:46px;color:#2A1B07;filter:drop-shadow(0 0 26px rgba(255,214,107,.6))}
+  .createwrap h2{font-family:'Reem Kufi';font-size:24px}
+  .pub{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;padding:54px 18px 18px;gap:14px}
+  .pub h2{font-family:'Reem Kufi';font-size:20px}
+  .pub .drop{height:200px;clip-path:var(--oct);border:1.5px dashed var(--cline);display:grid;place-items:center;cursor:pointer;color:var(--muted);text-align:center;font-size:14px;position:relative;overflow:hidden;background:rgba(27,37,80,.3)}
+  .pub .drop .prev{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .pub textarea{background:rgba(27,37,80,.5);border:1px solid var(--cline);clip-path:var(--oct);padding:13px;color:var(--ink);font-size:14px;outline:none;resize:none;height:80px}
+  .pub .pubbtn{margin-top:auto;background:var(--grad-gold);border:none;color:#2A1B07;font-family:'Reem Kufi';font-weight:700;padding:14px;clip-path:var(--oct);font-size:16px;cursor:pointer;filter:drop-shadow(0 0 14px rgba(255,214,107,.5))}
+  .pub .pubbtn:disabled{opacity:.5;filter:none}
+  .barback{font-size:22px;cursor:pointer}
+
+  /* profile */
+  .phero{padding:54px 16px 0;text-align:center;position:relative;z-index:1}
+  .phero .paf{width:92px;height:92px;background:var(--grad-gold);clip-path:var(--oct);padding:3px;margin:0 auto 11px;filter:drop-shadow(0 0 18px rgba(255,214,107,.5))}
+  .phero .paf .in{width:100%;height:100%;background:var(--grad-lapis);clip-path:var(--oct);display:grid;place-items:center;font-size:34px;font-family:'Reem Kufi';font-weight:700;overflow:hidden}
+  .phero .paf .in img{width:100%;height:100%;object-fit:cover}
+  .phero h2{font-family:'Reem Kufi';font-size:21px;display:flex;align-items:center;justify-content:center;gap:7px}
+  .phero .handle{color:var(--muted);font-size:13px;margin-top:3px}
+  .pstats{display:flex;justify-content:center;gap:28px;margin:16px 0}
+  .pstats .s b{font-size:18px;font-family:'Reem Kufi';display:block}
+  .pstats .s span{font-size:11px;color:var(--muted)}
+  .pedit{display:flex;gap:8px;justify-content:center;margin-bottom:14px}
+  .pedit button{background:rgba(27,37,80,.5);border:1px solid var(--cline);clip-path:var(--oct-s);color:var(--ink);padding:9px 22px;font-family:'Reem Kufi';font-size:13px;cursor:pointer}
+  .pgrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px;padding:8px}
+  .pcell{aspect-ratio:9/14;clip-path:var(--oct-s);position:relative;overflow:hidden;cursor:pointer;background:#0A1230}
+  .pcell img,.pcell video{width:100%;height:100%;object-fit:cover}
+  .pcell .fb{position:absolute;inset:0;background-size:160% 160%;animation:flow 16s ease infinite}
+  .pcell .pv{position:absolute;bottom:5px;right:6px;font-size:11px;font-weight:700;z-index:2;font-family:'Reem Kufi';text-shadow:0 1px 3px #000}
+
+  /* sheets */
+  .sheet{position:absolute;inset:0;z-index:60;display:none}
+  .sheet.open{display:block}
+  .sheet .scrim{position:absolute;inset:0;background:rgba(2,4,14,.7)}
+  .sheet .panel{position:absolute;bottom:0;left:0;right:0;background:rgba(9,14,36,.94);backdrop-filter:blur(24px);border-top:1.5px solid var(--cline);max-height:74%;display:flex;flex-direction:column;animation:up .26s ease}
+  @keyframes up{from{transform:translateY(100%)}}
+  .ph{padding:15px 16px;text-align:center;font-family:'Reem Kufi';font-weight:600;font-size:16px;border-bottom:1px solid var(--line);position:relative}
+  .ph .x{position:absolute;left:16px;top:14px;font-size:19px;color:var(--muted);cursor:pointer}
+  .clist{overflow-y:auto;padding:6px 16px;flex:1}
+  .clist::-webkit-scrollbar{display:none}
+  .cm{display:flex;gap:10px;padding:11px 0}
+  .cm .a{width:36px;height:36px;flex:0 0 auto;background:var(--grad-lapis);clip-path:var(--oct-s);display:grid;place-items:center;font-weight:700;font-size:14px;font-family:'Reem Kufi'}
+  .cm .b .nm{font-size:13px;color:var(--muted);font-weight:700}
+  .cm .b .tx{font-size:14px;margin-top:2px}
+  .cbar{display:flex;gap:8px;padding:12px 14px;border-top:1px solid var(--line);align-items:center}
+  .cbar input{flex:1;background:rgba(27,37,80,.5);border:1px solid var(--cline);clip-path:var(--oct-s);padding:11px 16px;color:var(--ink);font-size:14px;outline:none}
+  .cbar .send{width:42px;height:42px;background:var(--grad-lapis);clip-path:var(--oct-s);border:none;color:#fff;font-size:17px;cursor:pointer}
+
+  /* AUTH GATE */
+  #authGate{position:absolute;inset:0;z-index:200;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 28px;text-align:center;background:radial-gradient(ellipse at 50% 28%,#0B1640,#03040E 70%)}
+  #authGate.hidden{display:none}
+  .ag-logo{width:108px;height:108px;background:var(--grad-gold);clip-path:var(--oct);display:grid;place-items:center;font-size:56px;color:#2A1B07;filter:drop-shadow(0 0 32px rgba(255,214,107,.6));margin-bottom:20px}
+  .ag-title{font-family:'Reem Kufi';font-size:36px;letter-spacing:1px;text-shadow:0 0 26px rgba(57,232,255,.45)}
+  .ag-sub{color:var(--muted);font-size:14px;line-height:1.7;margin:10px 0 30px;max-width:280px}
+  .gbtn-google{display:flex;align-items:center;justify-content:center;gap:11px;width:100%;max-width:300px;background:#fff;color:#1f1f1f;border:none;border-radius:10px;padding:14px;font-family:'Tajawal';font-weight:700;font-size:15px;cursor:pointer;box-shadow:0 0 34px rgba(255,255,255,.14)}
+  .gbtn-google:active{transform:scale(.98)}
+  .ag-or{color:var(--muted);font-size:12px;margin:18px 0 12px;display:flex;align-items:center;gap:10px;width:100%;max-width:300px}
+  .ag-or::before,.ag-or::after{content:"";flex:1;height:1px;background:var(--line)}
+  .ag-form{width:100%;max-width:300px;display:flex;flex-direction:column;gap:9px}
+  .ag-form input{background:rgba(27,37,80,.5);border:1px solid var(--cline);clip-path:var(--oct-s);padding:12px 15px;color:var(--ink);font-size:14px;outline:none}
+  .ag-form .emailbtn{background:var(--grad-lapis);border:none;color:#fff;font-family:'Reem Kufi';font-weight:700;padding:12px;clip-path:var(--oct-s);font-size:14px;cursor:pointer}
+  .ag-toggle{color:var(--cyan);font-size:13px;margin-top:14px;cursor:pointer}
+  .ag-note{position:absolute;bottom:20px;left:28px;right:28px;font-size:11px;color:var(--muted);line-height:1.6}
+  .setup-warn{position:absolute;top:0;left:0;right:0;background:var(--clay);color:#fff;font-size:12px;padding:10px;text-align:center;z-index:5;line-height:1.5}
+
+  .toast{position:absolute;bottom:82px;left:50%;transform:translateX(-50%) translateY(20px);z-index:130;background:rgba(9,14,36,.95);backdrop-filter:blur(14px);border:1px solid var(--cline);padding:11px 18px;clip-path:var(--oct);font-size:13px;font-weight:600;opacity:0;transition:.3s;white-space:nowrap;max-width:90%;text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="phone">
+  <div class="fx-orbs"></div>
+  <div class="fx-grid"></div>
+
+  <!-- HOME -->
+  <div class="screen active" id="home">
+    <div class="feed" id="feed"></div>
+  </div>
+
+  <!-- CREATE -->
+  <div class="screen" id="create">
+    <div class="createwrap">
+      <div class="big">✦</div>
+      <h2>اصنع ومضتك</h2>
+      <p style="color:var(--muted);font-size:14px">ارفع فيديو أو صورة وانشرها — تنحفظ وتظهر للجميع.</p>
+      <div class="pedit"><button onclick="openPublish()">＋ منشور جديد</button></div>
+    </div>
+  </div>
+
+  <!-- PUBLISH -->
+  <div class="screen" id="publish">
+    <div class="pub">
+      <div style="display:flex;align-items:center;gap:10px"><span class="barback" onclick="go('create')">›</span><h2>نشر ومضة ✦</h2></div>
+      <label class="drop" id="drop">
+        <input type="file" id="fileInput" accept="video/*,image/*" hidden>
+        <div id="dropText">📎 اضغط لاختيار فيديو أو صورة</div>
+      </label>
+      <textarea id="pubCap" placeholder="اكتب وصفاً… أضف #هاشتاغ"></textarea>
+      <button class="pubbtn" id="pubBtn" onclick="publishPost()">نشر الآن</button>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div class="screen" id="profile">
+    <div class="pg">
+      <div class="phero">
+        <div class="paf"><div class="in" id="meAva">✦</div></div>
+        <h2 id="meName">…</h2>
+        <div class="handle" id="meHandle">@…</div>
+        <div class="pstats">
+          <div class="s"><b id="stPosts">0</b><span>ومضات</span></div>
+          <div class="s"><b id="stFollowers">0</b><span>متابِعون</span></div>
+          <div class="s"><b id="stLikes">0</b><span>إعجاب</span></div>
+        </div>
+        <div class="pedit">
+          <button onclick="openPublish()">＋ نشر</button>
+          <button onclick="logout()">خروج</button>
+        </div>
+      </div>
+      <div class="pgrid" id="pgrid"></div>
+    </div>
+  </div>
+
+  <!-- COMMENTS -->
+  <div class="sheet" id="commentsSheet"><div class="scrim" onclick="closeSheet('commentsSheet')"></div>
+    <div class="panel"><div class="ph"><span id="cmCount">تعليقات</span><span class="x" onclick="closeSheet('commentsSheet')">✕</span></div>
+      <div class="clist" id="clist"></div>
+      <div class="cbar"><input id="cinput" placeholder="أضف تعليقاً…"><button class="send" onclick="addComment()">➤</button></div>
+    </div></div>
+
+  <div class="toast" id="toast"></div>
+
+  <!-- AUTH GATE -->
+  <div id="authGate">
+    <div class="setup-warn" id="setupWarn" style="display:none"></div>
+    <div class="ag-logo">✦</div>
+    <div class="ag-title">ومضة</div>
+    <div class="ag-sub">منصّتك للومضات القصيرة. سجّل دخولك للمتابعة.</div>
+    <button class="gbtn-google" onclick="loginGoogle()">
+      <svg width="20" height="20" viewBox="0 0 48 48"><path fill="#EA4335" d="M24 9.5c3.5 0 6.6 1.2 9 3.6l6.7-6.7C35.6 2.6 30.1 0 24 0 14.6 0 6.4 5.4 2.5 13.2l7.8 6.1C12.2 13.3 17.6 9.5 24 9.5z"/><path fill="#4285F4" d="M46.5 24.5c0-1.6-.1-3.1-.4-4.5H24v9h12.7c-.5 3-2.2 5.5-4.7 7.2l7.3 5.7c4.3-4 6.9-9.9 6.9-17.4z"/><path fill="#FBBC05" d="M10.3 28.3c-.5-1.5-.8-3.1-.8-4.8s.3-3.3.8-4.8l-7.8-6.1C.9 16.1 0 19.9 0 24s.9 7.9 2.5 11.4l7.8-6.1z"/><path fill="#34A853" d="M24 48c6.1 0 11.3-2 15-5.5l-7.3-5.7c-2 1.4-4.7 2.3-7.7 2.3-6.4 0-11.8-3.8-13.7-9.3l-7.8 6.1C6.4 42.6 14.6 48 24 48z"/></svg>
+      المتابعة باستخدام Google
+    </button>
+    <div class="ag-or">أو بالبريد الإلكتروني (للتجربة)</div>
+    <div class="ag-form">
+      <input id="authEmail" type="email" placeholder="example@gmail.com">
+      <input id="authPass" type="password" placeholder="كلمة المرور">
+      <button class="emailbtn" id="emailBtn" onclick="loginEmail()">دخول / تسجيل</button>
+    </div>
+    <div class="ag-note">تسجيل الدخول إلزامي — لا يمكن استخدام ومضة بدون حساب.</div>
+  </div>
+
+  <!-- NAV -->
+  <div class="nav">
+    <div class="item on" data-go="home"><span class="i">⌂</span>الرئيسية</div>
+    <div class="item" data-go="create"><span class="create">✦</span></div>
+    <div class="item" data-go="profile"><span class="i">☻</span>حسابي</div>
+  </div>
+</div>
+
+<script type="module">
+import { createClient } from 'https://esm.sh/@supabase/supabase-js@2';
+
+/* ========================================================= */
+/*   ضع هنا مفاتيح مشروعك من Supabase ▸ Settings ▸ API        */
+/* ========================================================= */
+const SUPABASE_URL      = "https://rjdekcjcldbaiklkdjhi.supabase.co";
+const SUPABASE_ANON_KEY = "PASTE_YOUR_FULL_PUBLISHABLE_KEY_HERE"; // الصق المفتاح الكامل بدل هذا النص، بين علامتي التنصيص
+/* ========================================================= */
+
+let supa=null, me=null, myProfile=null, myLikes=new Set(), curPost=null, pickedFile=null;
+const $=id=>document.getElementById(id);
+const fb=['f1','f2','f3'];
+const initial=s=>(s||'و').trim()[0]?.toUpperCase()||'و';
+const kf=n=>n>=1000?(n/1000).toFixed(n>=10000?0:1)+'K':String(n||0);
+
+/* ---- toast / nav ---- */
+window.toast=(m)=>{const t=$('toast');t.textContent=m;t.classList.add('show');clearTimeout(window._tt);window._tt=setTimeout(()=>t.classList.remove('show'),2400)};
+window.go=(id)=>{document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav .item').forEach(n=>n.classList.toggle('on',n.dataset.go===id));if(id==='home')loadFeed();if(id==='profile')loadProfile()};
+document.querySelectorAll('.nav .item').forEach(n=>n.onclick=()=>go(n.dataset.go));
+window.openSheet=id=>$(id).classList.add('open');
+window.closeSheet=id=>$(id).classList.remove('open');
+
+/* ---- INIT / config check ---- */
+function configured(){return SUPABASE_URL.startsWith('http')&&SUPABASE_ANON_KEY.length>20}
+if(!configured()){
+  $('setupWarn').style.display='block';
+  $('setupWarn').textContent='⚠️ لم تُضف مفاتيح Supabase بعد — افتح الملف وعدّل SUPABASE_URL و SUPABASE_ANON_KEY. اقرأ ملف SETUP.';
+}else{
+  supa=createClient(SUPABASE_URL,SUPABASE_ANON_KEY);
+  supa.auth.getSession().then(({data})=>{ if(data.session) onLogin(data.session.user) });
+  supa.auth.onAuthStateChange((_e,session)=>{ if(session) onLogin(session.user) });
+}
+
+/* ---- AUTH ---- */
+window.loginGoogle=async()=>{
+  if(!configured())return toast('أضف مفاتيح Supabase أولاً');
+  const {error}=await supa.auth.signInWithOAuth({provider:'google',options:{redirectTo:location.href.split('#')[0]}});
+  if(error)toast('خطأ: '+error.message);
+};
+window.loginEmail=async()=>{
+  if(!configured())return toast('أضف مفاتيح Supabase أولاً');
+  const email=$('authEmail').value.trim(), pass=$('authPass').value;
+  if(!email.includes('@')||pass.length<6)return toast('بريد صحيح وكلمة مرور ٦ أحرف+');
+  $('emailBtn').textContent='جارٍ…';
+  let {error}=await supa.auth.signInWithPassword({email,password:pass});
+  if(error){ // مش موجود؟ سجّله
+    const r=await supa.auth.signUp({email,password:pass});
+    if(r.error){toast(r.error.message);$('emailBtn').textContent='دخول / تسجيل';return}
+    if(!r.data.session){toast('✅ تم التسجيل — فعّل الحساب من إيميلك ثم ادخل');$('emailBtn').textContent='دخول / تسجيل';return}
+  }
+  $('emailBtn').textContent='دخول / تسجيل';
+};
+async function onLogin(user){
+  me=user;
+  // اجلب الملف الشخصي (يُنشأ تلقائياً بالـtrigger، ننتظره لو لزم)
+  let {data:p}=await supa.from('profiles').select('*').eq('id',user.id).maybeSingle();
+  if(!p){await new Promise(r=>setTimeout(r,800));({data:p}=await supa.from('profiles').select('*').eq('id',user.id).maybeSingle());}
+  myProfile=p||{id:user.id,username:user.email.split('@')[0],display_name:user.email.split('@')[0],avatar_url:user.user_metadata?.avatar_url};
+  $('authGate').classList.add('hidden');
+  toast('أهلاً '+(myProfile.display_name||'بك')+' ✦');
+  await loadMyLikes();
+  go('home');
+}
+window.logout=async()=>{ await supa.auth.signOut(); me=null; $('authGate').classList.remove('hidden'); };
+
+/* ---- FEED ---- */
+async function loadMyLikes(){
+  const {data}=await supa.from('likes').select('post_id').eq('user_id',me.id);
+  myLikes=new Set((data||[]).map(x=>x.post_id));
+}
+async function loadFeed(){
+  if(!me)return;
+  const feed=$('feed');
+  feed.innerHTML=`<div class="center"><div class="spin"></div></div>`;
+  const {data,error}=await supa.from('posts').select('*, profiles(username,display_name,avatar_url)').order('created_at',{ascending:false}).limit(30);
+  if(error){feed.innerHTML=`<div class="center"><div class="e">⚠️</div><p>${error.message}</p></div>`;return}
+  if(!data||!data.length){
+    feed.innerHTML=`<div class="center"><div class="e">✦</div><h3>لا توجد ومضات بعد</h3><p>كن أول من ينشر! اضغط ✦ بالأسفل وارفع فيديو أو صورة.</p></div>`;return;
+  }
+  feed.innerHTML=data.map((p,i)=>clipHTML(p,i)).join('');
+}
+function clipHTML(p,i){
+  const prof=p.profiles||{};
+  const isVid=p.media_type==='video';
+  const media=p.media_url ? (isVid
+    ? `<video src="${p.media_url}" loop muted playsinline autoplay></video>`
+    : `<img src="${p.media_url}">`)
+    : `<div class="mediafallback ${fb[i%3]}"></div>`;
+  const ava=prof.avatar_url?`<img src="${prof.avatar_url}">`:initial(prof.display_name||prof.username);
+  const lk=myLikes.has(p.id);
+  return `<div class="clip">
+    ${media}<div class="shade"></div>
+    <div class="rail">
+      <div class="avwrap"><div class="ava-frame"><div class="in">${ava}</div></div></div>
+      <div class="act" data-like="${p.id}" onclick="toggleLike('${p.id}',this)"><div class="ic" style="${lk?'color:var(--clay)':''}">${lk?'♥':'♡'}</div><div class="n">${kf(p.like_count)}</div></div>
+      <div class="act" onclick="openComments('${p.id}')"><div class="ic">❝</div><div class="n">${kf(p.comment_count)}</div></div>
+      <div class="act" onclick="toast('قريباً ✦')"><div class="ic">✦</div><div class="n g">هدية</div></div>
+      <div class="act" onclick="sharePost('${p.id}')"><div class="ic">↗</div><div class="n">شارك</div></div>
+    </div>
+    <div class="info"><div class="uname">@${prof.username||'مستخدم'} ${prof.username?'<span class="verif">✦</span>':''}</div><div class="cap">${(p.caption||'').replace(/</g,'&lt;')}</div></div>
+    <div class="views">👁 ${kf(p.views)} مشاهدة</div>
+  </div>`;
+}
+
+/* ---- LIKE ---- */
+window.toggleLike=async(postId,el)=>{
+  if(!me)return;
+  const icon=el.querySelector('.ic'), n=el.querySelector('.n');
+  if(myLikes.has(postId)){
+    myLikes.delete(postId);icon.textContent='♡';icon.style.color='';n.textContent=kf(Math.max(0,(+n.textContent.replace('K',''))*1-1));
+    await supa.from('likes').delete().eq('user_id',me.id).eq('post_id',postId);
+  }else{
+    myLikes.add(postId);icon.textContent='♥';icon.style.color='var(--clay)';
+    await supa.from('likes').insert({user_id:me.id,post_id:postId});
+  }
+  // حدّث العدّاد من المصدر
+  const {data}=await supa.from('posts').select('like_count').eq('id',postId).single();
+  if(data)n.textContent=kf(data.like_count);
+};
+
+/* ---- COMMENTS ---- */
+window.openComments=async(postId)=>{
+  curPost=postId;openSheet('commentsSheet');
+  $('clist').innerHTML=`<div class="center" style="position:relative;height:120px"><div class="spin"></div></div>`;
+  const {data}=await supa.from('comments').select('*, profiles(username,display_name)').eq('post_id',postId).order('created_at',{ascending:false});
+  $('cmCount').textContent=(data?.length||0)+' تعليق';
+  $('clist').innerHTML=(data||[]).map(c=>{
+    const pr=c.profiles||{};
+    return `<div class="cm"><div class="a">${initial(pr.display_name||pr.username)}</div><div class="b"><div class="nm">@${pr.username||'مستخدم'}</div><div class="tx">${(c.body||'').replace(/</g,'&lt;')}</div></div></div>`;
+  }).join('')||`<div class="center" style="position:relative;height:120px"><p>لا تعليقات بعد — كن الأول</p></div>`;
+};
+window.addComment=async()=>{
+  const inp=$('cinput');const v=inp.value.trim();if(!v||!curPost)return;
+  inp.value='';
+  await supa.from('comments').insert({post_id:curPost,user_id:me.id,body:v});
+  openComments(curPost);
+};
+
+/* ---- PUBLISH ---- */
+window.openPublish=()=>{pickedFile=null;$('pubCap').value='';$('dropText').innerHTML='📎 اضغط لاختيار فيديو أو صورة';$('drop').querySelectorAll('.prev').forEach(e=>e.remove());go('publish')};
+$('fileInput').addEventListener('change',e=>{
+  const f=e.target.files[0];if(!f)return;pickedFile=f;
+  $('drop').querySelectorAll('.prev').forEach(x=>x.remove());
+  const url=URL.createObjectURL(f);
+  const el=f.type.startsWith('video')?document.createElement('video'):document.createElement('img');
+  el.className='prev';el.src=url;if(el.tagName==='VIDEO'){el.muted=true;el.loop=true;el.autoplay=true;el.playsInline=true}
+  $('drop').appendChild(el);$('dropText').style.display='none';
+});
+window.publishPost=async()=>{
+  if(!pickedFile)return toast('اختر فيديو أو صورة');
+  const btn=$('pubBtn');btn.disabled=true;btn.textContent='جارٍ الرفع…';
+  try{
+    const ext=pickedFile.name.split('.').pop();
+    const path=`${me.id}/${Date.now()}.${ext}`;
+    const {error:upErr}=await supa.storage.from('media').upload(path,pickedFile,{upsert:false});
+    if(upErr)throw upErr;
+    const {data:pub}=supa.storage.from('media').getPublicUrl(path);
+    const type=pickedFile.type.startsWith('video')?'video':'image';
+    const {error:insErr}=await supa.from('posts').insert({user_id:me.id,caption:$('pubCap').value.trim(),media_url:pub.publicUrl,media_type:type});
+    if(insErr)throw insErr;
+    toast('✦ نُشرت ومضتك!');btn.disabled=false;btn.textContent='نشر الآن';go('home');
+  }catch(err){toast('خطأ: '+err.message);btn.disabled=false;btn.textContent='نشر الآن'}
+};
+
+/* ---- PROFILE ---- */
+async function loadProfile(){
+  if(!me)return;
+  const av=myProfile.avatar_url?`<img src="${myProfile.avatar_url}">`:initial(myProfile.display_name||myProfile.username);
+  $('meAva').innerHTML=av;
+  $('meName').innerHTML=(myProfile.display_name||'مستخدم')+' <span class="verif">✦</span>';
+  $('meHandle').textContent='@'+(myProfile.username||'user');
+  const {data:mine}=await supa.from('posts').select('*').eq('user_id',me.id).order('created_at',{ascending:false});
+  $('stPosts').textContent=mine?.length||0;
+  $('stLikes').textContent=kf((mine||[]).reduce((a,p)=>a+(p.like_count||0),0));
+  const {count}=await supa.from('follows').select('*',{count:'exact',head:true}).eq('following_id',me.id);
+  $('stFollowers').textContent=kf(count||0);
+  $('pgrid').innerHTML=(mine||[]).map((p,i)=>{
+    const m=p.media_url?(p.media_type==='video'?`<video src="${p.media_url}" muted></video>`:`<img src="${p.media_url}">`):`<div class="fb ${fb[i%3]}"></div>`;
+    return `<div class="pcell">${m}<div class="pv">♥ ${kf(p.like_count)}</div></div>`;
+  }).join('')||`<div class="center" style="position:relative;height:160px;grid-column:1/-1"><p>لا ومضات بعد — انشر أول ومضة</p></div>`;
+}
+
+/* ---- SHARE ---- */
+window.sharePost=async(id)=>{
+  const url=location.href.split('#')[0]+'#post='+id;
+  try{await navigator.clipboard.writeText(url);toast('🔗 تم نسخ الرابط')}catch{toast(url)}
+};
+</script>
+</body>
+</html>
